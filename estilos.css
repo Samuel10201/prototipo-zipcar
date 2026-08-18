@@ -1,0 +1,185 @@
+/* estilos.css — toda la presentación del prototipo.
+   Sin estilos en línea y sin librerías: debe abrir sin conexión. */
+
+:root {
+  --tinta: #12232e;
+  --tinta-suave: #5a6b76;
+  --marca: #1f7a8c;
+  --marca-oscura: #17606e;
+  --acento: #f2a65a;
+  --fondo: #f6f8f9;
+  --superficie: #ffffff;
+  --borde: #dde5e9;
+  --ok: #2f7d4f;
+  --alerta: #b0413e;
+  --radio: 10px;
+  --sombra: 0 1px 3px rgba(18, 35, 46, .08), 0 8px 24px rgba(18, 35, 46, .06);
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  font-family: "Segoe UI", system-ui, -apple-system, sans-serif;
+  color: var(--tinta);
+  background: var(--fondo);
+  line-height: 1.55;
+}
+
+/* --- Barra superior ------------------------------------------------------- */
+.barra {
+  position: sticky; top: 0; z-index: 10;
+  display: flex; align-items: center; gap: 1.5rem;
+  padding: .75rem 1.5rem;
+  background: var(--superficie);
+  border-bottom: 1px solid var(--borde);
+  flex-wrap: wrap;
+}
+.marca { display: flex; align-items: baseline; gap: .5rem; font-weight: 700; font-size: 1.15rem; }
+.marca .z {
+  display: inline-grid; place-items: center;
+  width: 28px; height: 28px; border-radius: 50%;
+  background: var(--marca); color: #fff; font-size: .95rem;
+}
+.etiqueta-prototipo {
+  font-size: .7rem; font-weight: 600; letter-spacing: .06em; text-transform: uppercase;
+  color: var(--acento); border: 1px solid var(--acento);
+  border-radius: 99px; padding: .05rem .5rem;
+}
+.navegacion { display: flex; gap: .25rem; flex-wrap: wrap; margin-left: auto; }
+.navegacion button {
+  border: 0; background: transparent; cursor: pointer;
+  font: inherit; color: var(--tinta-suave);
+  padding: .4rem .7rem; border-radius: var(--radio);
+}
+.navegacion button:hover { background: var(--fondo); color: var(--tinta); }
+.navegacion button.activo { background: var(--marca); color: #fff; }
+.preferencias { display: flex; gap: .4rem; }
+.preferencias select {
+  font: inherit; font-size: .85rem; padding: .3rem .4rem;
+  border: 1px solid var(--borde); border-radius: var(--radio);
+  background: var(--superficie); color: var(--tinta);
+}
+
+/* --- Estructura ----------------------------------------------------------- */
+main { max-width: 1000px; margin: 0 auto; padding: 1.75rem 1.5rem 4rem; }
+.pantalla { display: none; }
+.pantalla.visible { display: block; animation: entrar .18s ease-out; }
+@keyframes entrar { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; } }
+
+h1 { font-size: 1.75rem; margin: 0 0 .35rem; }
+h2 { font-size: 1.15rem; margin: 2rem 0 .75rem; }
+.bajada { color: var(--tinta-suave); margin: 0 0 1.5rem; max-width: 60ch; }
+
+/* --- Portada -------------------------------------------------------------- */
+.portada {
+  background: linear-gradient(135deg, var(--marca), var(--marca-oscura));
+  color: #fff; border-radius: var(--radio);
+  padding: 2.5rem 2rem; margin-bottom: 1.5rem;
+}
+.portada h1 { font-size: 2rem; max-width: 18ch; }
+.portada .bajada { color: rgba(255,255,255,.85); max-width: 48ch; }
+.pasos { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 1rem; }
+.paso { background: var(--superficie); border: 1px solid var(--borde); border-radius: var(--radio); padding: 1.1rem; }
+.paso .numero {
+  display: grid; place-items: center; width: 26px; height: 26px; border-radius: 50%;
+  background: var(--marca); color: #fff; font-size: .85rem; font-weight: 700; margin-bottom: .6rem;
+}
+.paso strong { display: block; }
+.paso span { color: var(--tinta-suave); font-size: .9rem; }
+
+/* --- Botones -------------------------------------------------------------- */
+.boton {
+  font: inherit; font-weight: 600; cursor: pointer;
+  border: 0; border-radius: var(--radio);
+  padding: .6rem 1.1rem;
+  background: var(--marca); color: #fff;
+}
+.boton:hover { background: var(--marca-oscura); }
+.boton.secundario { background: rgba(255,255,255,.15); color: #fff; border: 1px solid rgba(255,255,255,.5); }
+.boton.claro { background: var(--superficie); color: var(--marca); border: 1px solid var(--borde); }
+.boton.claro:hover { background: var(--fondo); }
+.boton:disabled { opacity: .5; cursor: not-allowed; }
+.acciones { display: flex; gap: .6rem; flex-wrap: wrap; margin-top: 1.25rem; }
+
+/* --- Tarjetas ------------------------------------------------------------- */
+.rejilla { display: grid; grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); gap: 1rem; }
+.tarjeta {
+  background: var(--superficie); border: 1px solid var(--borde);
+  border-radius: var(--radio); padding: 1.15rem; box-shadow: var(--sombra);
+}
+.tarjeta.destacada { border-color: var(--marca); box-shadow: 0 0 0 2px rgba(31,122,140,.15), var(--sombra); }
+.tarjeta h3 { margin: 0 0 .2rem; font-size: 1.05rem; }
+.precio { font-size: 1.6rem; font-weight: 700; color: var(--marca); }
+.precio small { font-size: .8rem; font-weight: 400; color: var(--tinta-suave); }
+.meta { color: var(--tinta-suave); font-size: .88rem; margin: .15rem 0 .75rem; }
+.lista-limpia { list-style: none; padding: 0; margin: .5rem 0 1rem; font-size: .9rem; }
+.lista-limpia li { padding-left: 1.1rem; position: relative; }
+.lista-limpia li::before { content: "•"; position: absolute; left: 0; color: var(--marca); }
+
+/* --- Formularios ---------------------------------------------------------- */
+.formulario { background: var(--superficie); border: 1px solid var(--borde); border-radius: var(--radio); padding: 1.5rem; max-width: 520px; }
+.campo { margin-bottom: 1rem; }
+.campo label { display: block; font-size: .85rem; font-weight: 600; margin-bottom: .25rem; }
+.campo input[type=text], .campo input[type=email], .campo input[type=date], .campo select, .campo textarea {
+  width: 100%; font: inherit; padding: .55rem .7rem;
+  border: 1px solid var(--borde); border-radius: var(--radio);
+  background: var(--fondo); color: var(--tinta);
+}
+.campo textarea { min-height: 90px; resize: vertical; }
+.campo.en-linea { display: flex; align-items: center; gap: .5rem; }
+.campo.en-linea label { margin: 0; font-weight: 400; }
+.fila { display: flex; gap: 1rem; flex-wrap: wrap; }
+.fila > .campo { flex: 1 1 160px; }
+
+/* --- Filtros -------------------------------------------------------------- */
+.filtros { display: flex; gap: 1rem; flex-wrap: wrap; margin-bottom: 1.25rem; }
+.filtros .campo { margin: 0; min-width: 170px; }
+
+/* --- Avisos --------------------------------------------------------------- */
+.aviso { border-radius: var(--radio); padding: .8rem 1rem; margin: 1rem 0; font-size: .92rem; border: 1px solid; }
+.aviso.info { background: #eef6f8; border-color: #cfe4e9; color: var(--marca-oscura); }
+.aviso.ok { background: #eef7f1; border-color: #cfe6d9; color: var(--ok); }
+.aviso.error { background: #fbeeee; border-color: #f0d4d3; color: var(--alerta); }
+.aviso.externo { background: #fdf4ea; border-color: #f5e0c6; color: #8a5a1e; }
+
+/* --- Resumen de importes -------------------------------------------------- */
+.resumen { background: var(--fondo); border: 1px solid var(--borde); border-radius: var(--radio); padding: 1rem 1.15rem; }
+.resumen .linea { display: flex; justify-content: space-between; padding: .3rem 0; font-size: .93rem; }
+.resumen .linea.total { border-top: 1px solid var(--borde); margin-top: .4rem; padding-top: .6rem; font-weight: 700; font-size: 1.05rem; }
+.resumen .linea.descuento span:last-child { color: var(--ok); }
+.resumen .linea.recargo span:last-child { color: var(--alerta); }
+
+/* --- Estados -------------------------------------------------------------- */
+.pastilla { display: inline-block; font-size: .75rem; font-weight: 600; padding: .1rem .55rem; border-radius: 99px; }
+.pastilla.activa { background: #eef7f1; color: var(--ok); }
+.pastilla.cerrada { background: #eef0f1; color: var(--tinta-suave); }
+.pastilla.solicitada { background: #fdf4ea; color: #8a5a1e; }
+
+/* --- ZipCard -------------------------------------------------------------- */
+.zipcard {
+  background: linear-gradient(135deg, #12232e, #1f7a8c);
+  color: #fff; border-radius: 14px; padding: 1.5rem;
+  max-width: 340px; box-shadow: var(--sombra);
+}
+.zipcard .numero { font-family: "Consolas", monospace; font-size: 1.2rem; letter-spacing: .12em; margin: 1.5rem 0 .3rem; }
+.zipcard .titular { font-size: .85rem; color: rgba(255,255,255,.8); }
+.zipcard .chip { width: 34px; height: 24px; border-radius: 4px; background: var(--acento); }
+
+/* --- Barra de combustible ------------------------------------------------- */
+.combustible { display: flex; align-items: center; gap: .5rem; font-size: .82rem; color: var(--tinta-suave); }
+.combustible .barra-nivel { flex: 1; height: 6px; border-radius: 99px; background: var(--borde); overflow: hidden; }
+.combustible .nivel { height: 100%; background: var(--ok); }
+.combustible .nivel.bajo { background: var(--acento); }
+
+/* --- Pie ------------------------------------------------------------------ */
+.pie { max-width: 1000px; margin: 0 auto; padding: 1.5rem; color: var(--tinta-suave); font-size: .82rem; border-top: 1px solid var(--borde); }
+
+.vacio { color: var(--tinta-suave); font-style: italic; padding: 1.5rem 0; }
+
+@media (max-width: 640px) {
+  .barra { gap: .75rem; }
+  .navegacion { width: 100%; margin-left: 0; }
+  .portada { padding: 1.75rem 1.25rem; }
+  .portada h1 { font-size: 1.5rem; }
+}

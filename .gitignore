@@ -1,0 +1,18 @@
+# Nada relacionado con IA ni con el sistema de trabajo se versiona
+CLAUDE.md
+.claude/
+
+# Entorno y credenciales
+.env
+.env.*
+
+# Sistema operativo y editores
+Thumbs.db
+desktop.ini
+.DS_Store
+.vscode/
+.idea/
+
+# Temporales
+*.log
+*.tmp

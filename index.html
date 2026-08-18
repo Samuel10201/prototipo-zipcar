@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Zip Car — Prototipo</title>
+<link rel="stylesheet" href="estilos.css">
+</head>
+<body>
+
+<header class="barra">
+  <div class="marca">
+    <span class="z">Z</span> Zip Car
+    <span class="etiqueta-prototipo" data-texto="prototipo">Prototipo</span>
+  </div>
+
+  <nav class="navegacion">
+    <button data-ir="inicio"     data-texto="navInicio">Inicio</button>
+    <button data-ir="planes"     data-texto="navPlanes">Planes</button>
+    <button data-ir="explorar"   data-texto="navExplorar">Explorar</button>
+    <button data-ir="mis-rentas" data-texto="navRentas">Mis rentas</button>
+    <button data-ir="zipcard"    data-texto="navZipcard">Mi ZipCard</button>
+    <button data-ir="reportar"   data-texto="navReportar">Reportar</button>
+  </nav>
+
+  <div class="preferencias">
+    <select id="selector-idioma" aria-label="Idioma">
+      <option value="es">ES</option>
+      <option value="en">EN</option>
+    </select>
+    <select id="selector-moneda" aria-label="Moneda">
+      <option value="USD">USD</option>
+      <option value="COP">COP</option>
+      <option value="EUR">EUR</option>
+    </select>
+  </div>
+</header>
+
+<main>
+  <!-- Pantalla: inicio -->
+  <section id="inicio" class="pantalla"></section>
+
+  <!-- Pantalla: crear cuenta (RF1) + verificar licencia (RF4) + ZipCard (RF5) -->
+  <section id="crear-cuenta" class="pantalla"></section>
+
+  <!-- Pantalla: planes de renta (RF2) -->
+  <section id="planes" class="pantalla"></section>
+
+  <!-- Pantalla: explorar autos y precios (RF3) -->
+  <section id="explorar" class="pantalla"></section>
+
+  <!-- Pantalla: detalle y reserva del vehículo -->
+  <section id="detalle" class="pantalla"></section>
+
+  <!-- Pantalla: pago por pasarela externa -->
+  <section id="pago" class="pantalla"></section>
+
+  <!-- Pantalla: mis rentas y devolución (RF8) -->
+  <section id="mis-rentas" class="pantalla"></section>
+
+  <!-- Pantalla: ZipCard (RF5) -->
+  <section id="zipcard" class="pantalla"></section>
+
+  <!-- Pantalla: reportar novedad (RF6) e incidente (RF7) -->
+  <section id="reportar" class="pantalla"></section>
+</main>
+
+<footer class="pie"><span data-texto="aviso"></span></footer>
+
+<!-- datos.js SIEMPRE antes que app.js: app.js no arranca sin los datos -->
+<script src="datos.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
